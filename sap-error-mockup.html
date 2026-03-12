@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מוקאפ — הודעות שגיאה | SAP Procurement Web</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sap-bg: #f5f6f7;
+  --sap-shell: #354a5e;
+  --sap-shell-text: #ffffff;
+  --sap-white: #ffffff;
+  --sap-border: #d9d9d9;
+  --sap-text: #32363a;
+  --sap-text-muted: #6a6d70;
+  --sap-text-label: #0a6ed1;
+  --sap-blue: #0a6ed1;
+  --sap-blue-hover: #085caf;
+  --sap-red: #bb0000;
+  --sap-red-bg: #ffebeb;
+  --sap-red-border: #e74c3c;
+  --sap-orange: #e9730c;
+  --sap-orange-bg: #fff3e0;
+  --sap-orange-border: #e9730c;
+  --sap-green: #107e3e;
+  --sap-green-bg: #f1fdf6;
+  --sap-green-border: #107e3e;
+  --sap-info: #0a6ed1;
+  --sap-info-bg: #e8f2ff;
+  --sap-info-border: #0a6ed1;
+  --sap-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  --sap-shadow-lg: 0 4px 20px rgba(0,0,0,0.18);
+  --radius: 6px;
+  --font: 'IBM Plex Sans Hebrew', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--sap-bg);
+  color: var(--sap-text);
+  font-size: 14px;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+/* ─── SAP Shell Header ─── */
+.shell {
+  background: var(--sap-shell);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.shell-logo {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.shell-title {
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  font-weight: 500;
+}
+.shell-right { margin-right: auto; display: flex; align-items: center; gap: 12px; }
+.shell-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px;
+  transition: background 0.15s;
+}
+.shell-icon:hover { background: rgba(255,255,255,0.25); }
+
+/* ─── Page Layout ─── */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ─── Page Header ─── */
+.page-header {
+  background: var(--sap-white);
+  border-bottom: 2px solid var(--sap-border);
+  padding: 16px 24px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sap-text);
+}
+.page-subtitle { font-size: 13px; color: var(--sap-text-muted); margin-top: 2px; }
+
+/* ─── Navigation Tabs ─── */
+.nav-tabs {
+  background: var(--sap-white);
+  border-bottom: 1px solid var(--sap-border);
+  display: flex;
+  gap: 0;
+  padding: 0 16px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.nav-tab {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--sap-text-muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.15s;
+  position: relative;
+}
+.nav-tab:hover { color: var(--sap-blue); }
+.nav-tab.active {
+  color: var(--sap-blue);
+  border-bottom-color: var(--sap-blue);
+  font-weight: 600;
+}
+
+/* ─── Section Cards ─── */
+.section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--sap-white);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--sap-shadow);
+  overflow: hidden;
+}
+.card-header {
+  background: #f7f8f9;
+  border-bottom: 1px solid var(--sap-border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sap-text);
+}
+.card-header .badge-type {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.badge-error { background: #ffe8e8; color: var(--sap-red); border: 1px solid #ffcdd2; }
+.badge-warning { background: #fff3e0; color: var(--sap-orange); border: 1px solid #ffe0b2; }
+.badge-success { background: #e8f5e9; color: var(--sap-green); border: 1px solid #c8e6c9; }
+.badge-info { background: #e3f2fd; color: var(--sap-info); border: 1px solid #bbdefb; }
+.badge-critical { background: #fce4ec; color: #c62828; border: 1px solid #f8bbd0; }
+
+.card-body { padding: 24px 20px; }
+.card-meta {
+  font-size: 12px;
+  color: var(--sap-text-muted);
+  background: #f9fafb;
+  border-top: 1px solid var(--sap-border);
+  padding: 10px 20px;
+  display: flex;
+  gap: 20px;
+}
+.card-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* ─── MOCKUP COMPONENTS ─── */
+
+/* 1. Toast */
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #3d3d3d;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  max-width: 380px;
+  position: relative;
+  animation: slideUp 0.4s ease;
+}
+.toast.success-toast { background: #1b5e20; }
+.toast.info-toast { background: #0d47a1; }
+.toast-icon { font-size: 16px; flex-shrink: 0; }
+.toast-text { font-weight: 500; line-height: 1.4; }
+.toast-close {
+  margin-right: auto;
+  cursor: pointer;
+  opacity: 0.7;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.toast-close:hover { opacity: 1; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Global Banner */
+.banner {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  border: 1px solid;
+}
+.banner.error { background: var(--sap-red-bg); border-color: var(--sap-red-border); }
+.banner.warning { background: var(--sap-orange-bg); border-color: var(--sap-orange-border); }
+.banner.success { background: var(--sap-green-bg); border-color: var(--sap-green-border); }
+.banner.info { background: var(--sap-info-bg); border-color: var(--sap-info-border); }
+
+.banner-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.banner-content { flex: 1; }
+.banner-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.banner.error .banner-title { color: var(--sap-red); }
+.banner.warning .banner-title { color: #8c4c00; }
+.banner.success .banner-title { color: #0c5e2e; }
+.banner.info .banner-title { color: #0a4d9a; }
+
+.banner-body { font-size: 13px; color: var(--sap-text); line-height: 1.55; }
+.banner-steps {
+  margin-top: 10px;
+  padding-right: 18px;
+  font-size: 13px;
+  color: var(--sap-text);
+  line-height: 1.7;
+}
+.banner-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.banner-close {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--sap-text-muted);
+  padding: 0 4px;
+  line-height: 1;
+  margin-top: 2px;
+}
+.banner-close:hover { color: var(--sap-text); }
+
+/* Technical details accordion */
+.tech-details {
+  margin-top: 12px;
+  border-top: 1px dashed rgba(0,0,0,0.12);
+  padding-top: 10px;
+}
+.tech-toggle {
+  font-size: 12px;
+  color: var(--sap-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  user-select: none;
+}
+.tech-toggle:hover { text-decoration: underline; }
+.tech-body {
+  display: none;
+  margin-top: 8px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--sap-text-muted);
+  line-height: 1.7;
+}
+.tech-body.open { display: block; }
+.tech-row { display: flex; gap: 12px; }
+.tech-key { color: var(--sap-text-muted); min-width: 120px; }
+.tech-val { color: var(--sap-text); font-weight: 500; }
+.corr-id { color: var(--sap-blue); font-weight: 600; }
+
+/* 3. Inline Field Validation */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sap-text);
+}
+.form-label .required { color: var(--sap-red); margin-right: 2px; }
+.form-input {
+  border: 1px solid var(--sap-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--sap-text);
+  background: var(--sap-white);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  direction: rtl;
+}
+.form-input:focus { border-color: var(--sap-blue); box-shadow: 0 0 0 2px rgba(10,110,209,0.15); }
+.form-input.error {
+  border-color: var(--sap-red);
+  background: #fffafa;
+  box-shadow: 0 0 0 2px rgba(187,0,0,0.1);
+}
+.form-input.warning {
+  border-color: var(--sap-orange);
+  background: #fffdf9;
+  box-shadow: 0 0 0 2px rgba(233,115,12,0.1);
+}
+.form-input.success {
+  border-color: var(--sap-green);
+  background: #fafffe;
+}
+.field-message {
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.4;
+  padding: 4px 0;
+}
+.field-message.error { color: var(--sap-red); }
+.field-message.warning { color: #8c4c00; }
+.field-message.success { color: var(--sap-green); }
+.field-message.info { color: var(--sap-blue); }
+
+/* 4. Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(32,36,40,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  display: none;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--sap-white);
+  border-radius: 8px;
+  width: 480px;
+  box-shadow: var(--sap-shadow-lg);
+  overflow: hidden;
+  animation: scaleIn 0.2s ease;
+}
+@keyframes scaleIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--sap-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal-header.critical { background: #fff0f0; border-bottom-color: #ffcdd2; }
+.modal-title { font-size: 16px; font-weight: 700; flex: 1; }
+.modal-title.critical { color: #c62828; }
+.modal-body { padding: 20px; font-size: 13.5px; line-height: 1.65; color: var(--sap-text); }
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--sap-border);
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  background: #f9fafb;
+}
+
+/* 5. Message Popover */
+.footer-bar {
+  background: var(--sap-white);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--sap-shadow);
+  position: relative;
+}
+.msg-btn {
+  background: var(--sap-red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  transition: background 0.15s;
+}
+.msg-btn:hover { background: #990000; }
+.msg-count {
+  background: rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.popover {
+  position: absolute;
+  bottom: 56px;
+  right: 16px;
+  width: 380px;
+  background: var(--sap-white);
+  border: 1px solid var(--sap-border);
+  border-radius: 8px;
+  box-shadow: var(--sap-shadow-lg);
+  overflow: hidden;
+  display: none;
+  z-index: 50;
+  animation: slideUp 0.2s ease;
+}
+.popover.open { display: block; }
+.popover-header {
+  background: #f7f8f9;
+  border-bottom: 1px solid var(--sap-border);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.popover-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.1s;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.popover-item:hover { background: #f5f5f5; }
+.popover-item:last-child { border-bottom: none; }
+.popover-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.popover-text { flex: 1; }
+.popover-title { font-size: 13px; font-weight: 600; color: var(--sap-text); margin-bottom: 2px; }
+.popover-sub { font-size: 12px; color: var(--sap-text-muted); }
+.popover-arrow { color: var(--sap-text-muted); font-size: 12px; margin-top: 3px; }
+
+/* Buttons */
+.btn {
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid;
+  font-family: var(--font);
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary {
+  background: var(--sap-blue);
+  color: #fff;
+  border-color: var(--sap-blue);
+}
+.btn-primary:hover { background: var(--sap-blue-hover); border-color: var(--sap-blue-hover); }
+.btn-secondary {
+  background: var(--sap-white);
+  color: var(--sap-blue);
+  border-color: var(--sap-blue);
+}
+.btn-secondary:hover { background: #e8f2ff; }
+.btn-ghost {
+  background: transparent;
+  color: var(--sap-text-muted);
+  border-color: var(--sap-border);
+}
+.btn-ghost:hover { background: #f5f5f5; color: var(--sap-text); }
+.btn-danger {
+  background: var(--sap-red);
+  color: #fff;
+  border-color: var(--sap-red);
+}
+.btn-danger:hover { background: #990000; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+/* Divider */
+.divider { height: 1px; background: var(--sap-border); margin: 20px 0; }
+
+/* Context label */
+.context-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--sap-text-muted);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.context-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #eee;
+}
+
+/* Simulate browser chrome */
+.screen-frame {
+  background: #e9eaeb;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ccc;
+  border-bottom: none;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+.url-bar {
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--sap-text-muted);
+  flex: 1;
+  border: 1px solid #ccc;
+  font-family: var(--mono);
+  direction: ltr;
+  text-align: left;
+}
+.screen-content {
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: var(--sap-bg);
+  overflow: hidden;
+}
+
+/* Grid for overview */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--sap-text-muted);
+  margin-bottom: 20px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Usage note */
+.usage-note {
+  background: #f0f7ff;
+  border: 1px solid #c5dcf5;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #1a3d6e;
+  line-height: 1.55;
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.usage-note b { color: #0a4d9a; }
+
+/* Responsive */
+@media(max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .modal { width: 95vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- SAP Shell -->
+<div class="shell">
+  <div class="shell-logo">SAP</div>
+  <div class="shell-title">מערכת רכש | Procurement Web</div>
+  <div class="shell-right">
+    <div class="shell-icon" title="חיפוש">🔍</div>
+    <div class="shell-icon" title="התראות">🔔</div>
+    <div class="shell-icon" title="פרופיל">👤</div>
+  </div>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div>
+    <div class="page-title">מוקאפ — הודעות שגיאה ומשובים</div>
+    <div class="page-subtitle">מערכת רכש SAP Web · PRD v1.0 · ארבעת סוגי ההודעות</div>
+  </div>
+</div>
+
+<!-- Nav Tabs -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('overview')">📋 סקירה כללית</div>
+  <div class="nav-tab" onclick="switchTab('toast')">🔔 Toast — הצלחה / מידע</div>
+  <div class="nav-tab" onclick="switchTab('banner')">📢 Banner — שגיאה / אזהרה</div>
+  <div class="nav-tab" onclick="switchTab('inline')">📝 Inline — אימות שדות</div>
+  <div class="nav-tab" onclick="switchTab('modal')">🚨 Modal — קריטי</div>
+  <div class="nav-tab" onclick="switchTab('popover')">📌 Message Popover</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Overview -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+<div id="tab-overview" class="section active">
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#c62828"></div> קריטי — Modal חוסם</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#bb0000"></div> שגיאה — Banner אדום</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e9730c"></div> אזהרה — Banner כתום</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#107e3e"></div> הצלחה — Toast ירוק</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0a6ed1"></div> מידע — Toast / Banner כחול</div>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- Critical -->
+    <div class="card">
+      <div class="card-header">
+        <span style="font-size:18px">🚨</span>
+        <h3>קריטי — Modal Dialog</h3>
+        <span class="badge-type badge-critical">RFC_SYSTEM_FAILURE</span>
+      </div>
+      <div class="card-body" style="padding:16px">
+        <div style="background:#fff0f0;border:1px solid #ffcdd2;border-radius:6px;padding:14px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <span style="font-size:20px">🚨</span>
+            <span style="font-size:15px;font-weight:700;color:#c62828">שרת SAP אינו זמין</span>
+          </div>
+          <p style="font-size:13px;color:#32363a;line-height:1.6;margin-bottom:12px">פעולתך לא בוצעה — לא ניתן ליצור קשר עם מערכת SAP. הנתונים שהזנת נשמרו כטיוטה.</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-danger btn-sm" onclick="openModal()">פתח מסמך מלא</button>
+            <button class="btn btn-ghost btn-sm">דווח ל-IT</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-meta">
+        <span>⏱ מתי: פעולה שנחסמת לחלוטין</span>
+        <span>🎯 שימוש: SAP RFC/System errors</span>
+      </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="card">
+      <div class="card-header">
+        <span style="font-size:18px">❌</span>
+        <h3>שגיאה — Global Error Banner</h3>
+        <span class="badge-type badge-error">BAPI Validation</span>
+      </div>
+      <div class="card-body" style="padding:16px">
+        <div class="banner error">
+          <div class="banner-icon">❌</div>
+          <div class="banner-content">
+            <div class="banner-title">לא ניתן לשמור הזמנת הרכש</div>
+            <div class="banner-body">חסר אישור תקציבי — המרכז העלות 4100 חרג מהמסגרת המאושרת.</div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary btn-sm">פתח בקשת תקציב</button>
+              <button class="btn btn-ghost btn-sm">פנה למנהל</button>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+      <div class="card-meta">
+        <span>⏱ מתי: לאחר שמירה שנכשלה</span>
+        <span>🎯 שימוש: BAPI errors, אימות עסקי</span>
+      </div>
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="card">
+      <div class="card-header">
+        <span style="font-size:18px">⚠️</span>
+        <h3>אזהרה — Warning Banner</h3>
+        <span class="badge-type badge-warning">Soft Block</span>
+      </div>
+      <div class="card-body" style="padding:16px">
+        <div class="banner warning">
+          <div class="banner-icon">⚠️</div>
+          <div class="banner-content">
+            <div class="banner-title" style="color:#8c4c00">הזמנה דומה קיימת במערכת</div>
+            <div class="banner-body">נמצאה הזמנת רכש PO-2024-0892 לאותו ספק ותקופה. ייתכן כפל הזמנה.</div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary btn-sm">הצג הזמנות קיימות</button>
+              <button class="btn btn-ghost btn-sm">המשך בכל זאת</button>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+      <div class="card-meta">
+        <span>⏱ מתי: בעת שמירה, ניתן להמשיך</span>
+        <span>🎯 שימוש: כפילויות, חריגות מחיר</span>
+      </div>
+    </div>
+
+    <!-- Toast + Inline side by side -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size:18px">✅</span>
+          <h3>הצלחה — Toast Notification</h3>
+          <span class="badge-type badge-success">5 שניות</span>
+        </div>
+        <div class="card-body" style="padding:16px">
+          <div class="toast success-toast">
+            <span class="toast-icon">✅</span>
+            <span class="toast-text">הזמנת הרכש PO-2024-1247 נשמרה בהצלחה</span>
+            <span class="toast-close">✕</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>⏱ נעלם אחרי 5 שניות</span>
+          <span>🎯 שימוש: פעולות מוצלחות</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size:18px">ℹ️</span>
+          <h3>מידע — Info Toast</h3>
+          <span class="badge-type badge-info">אינפורמטיבי</span>
+        </div>
+        <div class="card-body" style="padding:16px">
+          <div class="toast info-toast">
+            <span class="toast-icon">ℹ️</span>
+            <span class="toast-text">ההזמנה נשלחה לאישור מנהל. זמן עיבוד: 24 שעות</span>
+            <span class="toast-close">✕</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span>⏱ נעלם אחרי 5 שניות</span>
+          <span>🎯 שימוש: עדכוני סטטוס</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Toast -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="tab-toast" class="section">
+  <div class="card">
+    <div class="card-header">
+      <span style="font-size:18px">🔔</span>
+      <h3>Toast Notification — כל הווריאציות</h3>
+      <span class="badge-type badge-info">SAP sap.m.MessageToast</span>
+    </div>
+    <div class="card-body">
+
+      <div class="context-label">מיקום: ימין למעלה | זמן: 5 שניות | Hover: נשאר</div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+
+        <!-- Success -->
+        <div>
+          <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:6px;font-weight:600">✅ הצלחה</div>
+          <div class="toast success-toast">
+            <span class="toast-icon">✅</span>
+            <span class="toast-text">הזמנת הרכש PO-2024-1247 נשמרה בהצלחה</span>
+            <span class="toast-close">✕</span>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:6px;font-weight:600">ℹ️ מידע</div>
+          <div class="toast info-toast">
+            <span class="toast-icon">ℹ️</span>
+            <span class="toast-text">ההזמנה נשלחה לאישור — ממתינה לאישור מנהל רכש</span>
+            <span class="toast-close">✕</span>
+          </div>
+        </div>
+
+        <!-- In Progress -->
+        <div>
+          <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:6px;font-weight:600">⏳ עיבוד</div>
+          <div class="toast" style="background:#4a4a4a">
+            <span class="toast-icon">⏳</span>
+            <span class="toast-text">שולח הזמנה ל-SAP... אנא המתן</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="usage-note">
+        <span>📌</span>
+        <div><b>כללי שימוש לפי SAP Fiori:</b> Toast משמש <u>רק</u> להודעות הצלחה ומידע שאינן דורשות פעולה מהמשתמש. <b>לעולם לא</b> להשתמש ב-Toast לשגיאות הדורשות תיקון — הן ייגנז לפני שהמשתמש קורא.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Banner -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="tab-banner" class="section">
+  <div class="card">
+    <div class="card-header">
+      <span style="font-size:18px">📢</span>
+      <h3>Message Strip / Banner — כל הווריאציות</h3>
+      <span class="badge-type badge-error">SAP sap.m.MessageStrip</span>
+    </div>
+    <div class="card-body">
+      <div class="context-label">מיקום: מתחת ל-Navigation Bar | מגמיש לתוכן</div>
+
+      <!-- Error Full -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:8px;font-weight:600">❌ שגיאה עסקית — עם שלבי תיקון ומידע טכני</div>
+        <div class="banner error">
+          <div class="banner-icon">❌</div>
+          <div class="banner-content">
+            <div class="banner-title">לא ניתן לשמור את הזמנת הרכש</div>
+            <div class="banner-body">חסר אישור תקציבי — מרכז העלות 4100 (פיתוח מוצר) חרג ב-₪12,400 מהמסגרת הרבעונית המאושרת.</div>
+            <ol class="banner-steps">
+              <li>פתח בקשת תקציב דרך מודול הכספים</li>
+              <li>קבל אישור ממנהל הכספים (עד 2 ימי עבודה)</li>
+              <li>חזור לשמור את ההזמנה לאחר האישור</li>
+            </ol>
+            <div class="banner-actions">
+              <button class="btn btn-danger btn-sm">📋 פתח בקשת תקציב</button>
+              <button class="btn btn-secondary btn-sm">👤 פנה למנהל כספים</button>
+              <button class="btn btn-ghost btn-sm">💾 שמור כטיוטה</button>
+            </div>
+            <div class="tech-details">
+              <div class="tech-toggle" onclick="toggleTech(this)">▶ פרטים טכניים (לצוות IT)</div>
+              <div class="tech-body">
+                <div class="tech-row"><span class="tech-key">קוד SAP:</span><span class="tech-val">ME_BUDGET_CHECK / 040</span></div>
+                <div class="tech-row"><span class="tech-key">Message Class:</span><span class="tech-val">ME / 040</span></div>
+                <div class="tech-row"><span class="tech-key">Correlation ID:</span><span class="corr-id">ERR-20240315-A4F2-7C</span></div>
+                <div class="tech-row"><span class="tech-key">זמן:</span><span class="tech-val">15/03/2024 14:22:07</span></div>
+                <div class="tech-row"><span class="tech-key">משתמש:</span><span class="tech-val">MKOHEN / SAP-PROC-001</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+
+      <!-- Warning Full -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:8px;font-weight:600">⚠️ אזהרה — ניתן להמשיך</div>
+        <div class="banner warning">
+          <div class="banner-icon">⚠️</div>
+          <div class="banner-content">
+            <div class="banner-title">המחיר גבוה ב-18% מהחוזה המוסכם</div>
+            <div class="banner-body">המחיר שהוזן (₪2,360/יח') גבוה ב-18% ממחיר החוזה המאושר עם ספק זה (₪1,999/יח'). ניתן להמשיך, אך ההזמנה תועבר לאישור מורחב.</div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary btn-sm">📄 צפה בחוזה</button>
+              <button class="btn btn-ghost btn-sm">✏️ עדכן מחיר</button>
+              <button class="btn btn-primary btn-sm">✅ המשך לאישור מורחב</button>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+
+      <!-- Permission Error -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:8px;font-weight:600">❌ שגיאת הרשאות</div>
+        <div class="banner error">
+          <div class="banner-icon">🔒</div>
+          <div class="banner-content">
+            <div class="banner-title">אין הרשאה לבצע פעולה זו</div>
+            <div class="banner-body">תפקידך (PR_VIEWER) אינו כולל הרשאת יצירת הזמנות. צור קשר עם מנהל ה-IT לבקשת הרשאת PR_CREATOR.</div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary btn-sm">🎫 בקש הרשאה</button>
+              <button class="btn btn-ghost btn-sm">📧 שלח מייל ל-IT</button>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+
+      <!-- Info Strip -->
+      <div>
+        <div style="font-size:11px;color:var(--sap-text-muted);margin-bottom:8px;font-weight:600">ℹ️ מידע — סטטוס תהליך</div>
+        <div class="banner info">
+          <div class="banner-icon">ℹ️</div>
+          <div class="banner-content">
+            <div class="banner-title" style="color:#0a4d9a">ההזמנה ממתינה לאישור קבלת סחורה</div>
+            <div class="banner-body">המחסן טרם אישר קבלת הסחורה להזמנה זו. ביצוע התשלום יתאפשר לאחר אישור קבלה.</div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary btn-sm">📦 צפה בסטטוס מחסן</button>
+              <button class="btn btn-ghost btn-sm">📧 שלח תזכורת</button>
+            </div>
+          </div>
+          <div class="banner-close">✕</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Inline -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="tab-inline" class="section">
+  <div class="card">
+    <div class="card-header">
+      <span style="font-size:18px">📝</span>
+      <h3>Inline Field Validation — אימות שדות בטופס</h3>
+      <span class="badge-type badge-error">SAP ValueState</span>
+    </div>
+    <div class="card-body">
+      <div class="context-label">מסך: יצירת הזמנת רכש חדשה</div>
+
+      <!-- Summary banner -->
+      <div class="banner error" style="margin-bottom:20px">
+        <div class="banner-icon">❌</div>
+        <div class="banner-content">
+          <div class="banner-title">נמצאו 3 שגיאות — יש לתקן לפני השמירה</div>
+          <div class="banner-body">שדות מסומנים באדום מכילים ערכים חסרים או שגויים.</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="form-label"><span class="required">*</span> ספק</label>
+          <input class="form-input error" value="" placeholder="חפש ספק...">
+          <div class="field-message error">❌ שדה חובה — יש לבחור ספק</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span class="required">*</span> מרכז עלות</label>
+          <input class="form-input error" value="99999">
+          <div class="field-message error">❌ מרכז עלות 99999 אינו קיים במערכת</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span class="required">*</span> תאריך אספקה</label>
+          <input class="form-input success" value="30/06/2024">
+          <div class="field-message success">✅ תאריך תקין</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">מחיר ליחידה (₪)</label>
+          <input class="form-input warning" value="2,360">
+          <div class="field-message warning">⚠️ גבוה ב-18% ממחיר חוזה — דרוש אישור מנהל</div>
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label"><span class="required">*</span> תיאור הפריט</label>
+          <input class="form-input" value="מחשב נייד Dell XPS 15 — דגם 2024 עם 32GB RAM">
+          <div class="field-message info">ℹ️ 48/200 תווים</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span class="required">*</span> כמות</label>
+          <input class="form-input error" value="0">
+          <div class="field-message error">❌ הכמות חייבת להיות גדולה מ-0</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">מטבע</label>
+          <input class="form-input success" value="ILS — ₪ שקל ישראלי">
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-start">
+        <button class="btn btn-primary" onclick="alert('יש לתקן 3 שגיאות לפני השמירה')">💾 שמור הזמנה</button>
+        <button class="btn btn-ghost">💾 שמור כטיוטה</button>
+        <button class="btn btn-ghost">✕ בטל</button>
+      </div>
+
+      <div class="usage-note">
+        <span>📌</span>
+        <div><b>התנהגות:</b> אימות מתרחש בעת יציאה מהשדה (onBlur). בלחיצה על "שמור" — Focus עובר אוטומטית לשדה השגוי הראשון. ה-Banner הכללי מציג את מספר השגיאות הכולל.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Modal -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="tab-modal" class="section">
+  <div class="card">
+    <div class="card-header">
+      <span style="font-size:18px">🚨</span>
+      <h3>Modal Dialog — שגיאות קריטיות בלבד</h3>
+      <span class="badge-type badge-critical">SAP sap.m.MessageBox</span>
+    </div>
+    <div class="card-body">
+      <div class="context-label">שימוש: רק כאשר הפעולה נחסמת לחלוטין ו-SAP לא זמין</div>
+
+      <p style="margin-bottom:16px;font-size:13.5px;color:var(--sap-text-muted)">לחץ על הכפתורים כדי לראות את ה-Modal בפעולה:</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-danger" onclick="openModal('system')">🔴 שגיאת מערכת SAP</button>
+        <button class="btn btn-secondary" onclick="openModal('permission')">🔒 שגיאת הרשאה קריטית</button>
+        <button class="btn btn-ghost" onclick="openModal('data')">⚠️ אובדן נתונים אפשרי</button>
+      </div>
+
+      <div class="usage-note" style="margin-top:24px">
+        <span>📌</span>
+        <div><b>כלל PM:</b> Modal הוא ה-UX anti-pattern הנפוץ ביותר. השתמש בו <b>רק</b> כאשר: (1) המערכת לא זמינה לחלוטין, (2) ישנה סכנת אובדן נתונים, (3) נדרשת החלטת משתמש שאינה ניתנת לדחיה. לכל שאר השגיאות — השתמש ב-Banner.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TAB: Popover -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="tab-popover" class="section">
+  <div class="card">
+    <div class="card-header">
+      <span style="font-size:18px">📌</span>
+      <h3>Message Popover — ריכוז שגיאות מרובות</h3>
+      <span class="badge-type badge-error">SAP sap.m.MessagePopover</span>
+    </div>
+    <div class="card-body">
+      <div class="context-label">מיקום: Footer Toolbar | מופיע: לאחר שמירה עם ריבוי שגיאות</div>
+
+      <p style="margin-bottom:16px;font-size:13.5px;color:var(--sap-text-muted)">ה-Message Popover מוצג ב-Footer Toolbar ומרכז את כל ההודעות. לחץ על "3 שגיאות" לפתיחה:</p>
+
+      <!-- Mock page with footer -->
+      <div class="screen-frame">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <div class="url-bar">https://sap-procurement.company.il/po/create</div>
+      </div>
+      <div class="screen-content">
+        <div style="padding:16px 20px;min-height:180px;background:#f5f6f7">
+          <div style="font-size:13px;color:var(--sap-text-muted);text-align:center;padding:40px 0">
+            [טופס יצירת הזמנת רכש]<br>
+            <span style="font-size:12px">המשתמש לחץ "שמור" — 3 שגיאות חזרו מ-SAP</span>
+          </div>
+        </div>
+
+        <!-- Footer Bar with Popover -->
+        <div style="position:relative">
+          <div class="footer-bar">
+            <button class="msg-btn" onclick="togglePopover()">
+              ❌ <span id="popover-btn-text">3 שגיאות</span>
+              <span class="msg-count" id="msg-count-badge">3</span>
+            </button>
+            <button class="btn btn-primary btn-sm">💾 שמור</button>
+            <button class="btn btn-ghost btn-sm">בטל</button>
+            <div style="margin-right:auto;font-size:12px;color:var(--sap-text-muted)">PO-DRAFT-20240315</div>
+          </div>
+
+          <!-- Message Popover -->
+          <div class="popover" id="mainPopover">
+            <div class="popover-header">
+              <span>הודעות (3)</span>
+              <span style="font-size:12px;color:var(--sap-blue);cursor:pointer">סנן</span>
+            </div>
+
+            <div class="popover-item">
+              <span class="popover-icon">❌</span>
+              <div class="popover-text">
+                <div class="popover-title">חסר אישור תקציבי — מרכז עלות 4100</div>
+                <div class="popover-sub">שדה: מרכז עלות · BAPI_PO_CREATE / 040</div>
+              </div>
+              <span class="popover-arrow">›</span>
+            </div>
+
+            <div class="popover-item">
+              <span class="popover-icon">❌</span>
+              <div class="popover-text">
+                <div class="popover-title">ספק לא נבחר</div>
+                <div class="popover-sub">שדה: ספק · שדה חובה ריק</div>
+              </div>
+              <span class="popover-arrow">›</span>
+            </div>
+
+            <div class="popover-item">
+              <span class="popover-icon">⚠️</span>
+              <div class="popover-text">
+                <div class="popover-title">מחיר חורג מהחוזה ב-18%</div>
+                <div class="popover-sub">שדה: מחיר · PRICE_DEVIATION · ניתן להמשיך</div>
+              </div>
+              <span class="popover-arrow">›</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="usage-note" style="margin-top:16px">
+        <span>📌</span>
+        <div><b>כללי Fiori:</b> Message Popover מוצג תמיד ב-Footer Toolbar, מעולם לא ב-Header. לחיצה על הודעה מנווטת ישירות לשדה הבעייתי. הכפתור צבעו לפי חומרת ההודעה הגבוהה ביותר.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- MODAL OVERLAYS -->
+<!-- ══════════════════════════════════════════════ -->
+
+<!-- System Failure Modal -->
+<div class="modal-overlay" id="modal-system">
+  <div class="modal">
+    <div class="modal-header critical">
+      <span style="font-size:24px">🚨</span>
+      <div class="modal-title critical">שרת SAP אינו זמין</div>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px">לא ניתן ליצור קשר עם מערכת SAP כרגע. פעולתך <strong>לא בוצעה</strong> — הנתונים שהזנת נשמרו כטיוטה.</p>
+      <p style="margin-bottom:16px;">מומלץ לנסות שוב בעוד 5 דקות. אם הבעיה נמשכת, צור קשר עם צוות ה-IT.</p>
+      <div style="background:#f9fafb;border:1px solid var(--sap-border);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;color:var(--sap-text-muted)">
+        <div>קוד שגיאה: RFC_SYSTEM_FAILURE</div>
+        <div>Correlation ID: <span style="color:var(--sap-blue);font-weight:600">SYS-20240315-F7B2</span></div>
+        <div>זמן: 15/03/2024 14:22:07</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('modal-system')">🔄 נסה שוב</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-system')">📧 דווח ל-IT</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-system')">💾 שמור כטיוטה</button>
+    </div>
+  </div>
+</div>
+
+<!-- Permission Modal -->
+<div class="modal-overlay" id="modal-permission">
+  <div class="modal">
+    <div class="modal-header" style="background:#fff8e1;border-bottom-color:#ffe082">
+      <span style="font-size:24px">🔒</span>
+      <div class="modal-title" style="color:#5d4037">אין הרשאה לבצע פעולה זו</div>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px">תפקידך הנוכחי <strong>PR_VIEWER</strong> אינו כולל הרשאת יצירת הזמנות רכש.</p>
+      <p>לבקשת הרשאת <strong>PR_CREATOR</strong>, צור קשר עם מנהל ה-IT שלך. זמן עיבוד בקשה: 1–2 ימי עבודה.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('modal-permission')">🎫 בקש הרשאה</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-permission')">סגור</button>
+    </div>
+  </div>
+</div>
+
+<!-- Data Loss Modal -->
+<div class="modal-overlay" id="modal-data">
+  <div class="modal">
+    <div class="modal-header" style="background:#fff3e0;border-bottom-color:#ffe0b2">
+      <span style="font-size:24px">⚠️</span>
+      <div class="modal-title" style="color:#e65100">שינויים לא שמורים יאבדו</div>
+    </div>
+    <div class="modal-body">
+      <p>יש לך <strong>5 שינויים לא שמורים</strong> בהזמנה הנוכחית. אם תצא, כל השינויים יאבדו לצמיתות.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="closeModal('modal-data')">🗑️ צא ללא שמירה</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-data')">💾 שמור ויצא</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-data')">חזור לעריכה</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleTech(el) {
+  const body = el.nextElementSibling;
+  body.classList.toggle('open');
+  el.textContent = body.classList.contains('open')
+    ? '▼ פרטים טכניים (לצוות IT)'
+    : '▶ פרטים טכניים (לצוות IT)';
+}
+
+function openModal(type = 'system') {
+  document.getElementById('modal-' + type).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function togglePopover() {
+  const p = document.getElementById('mainPopover');
+  p.classList.toggle('open');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Banner close buttons
+document.querySelectorAll('.banner-close').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.banner').style.display = 'none';
+  });
+});
+
+// Toast close
+document.querySelectorAll('.toast-close').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.toast').style.opacity = '0';
+    btn.closest('.toast').style.transform = 'translateY(-8px)';
+    setTimeout(() => btn.closest('.toast').style.display = 'none', 300);
+  });
+});
+</script>
+</body>
+</html>
